@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puneet &amp; Ruchika — Royal Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans, Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EC',
+                            200: '#F3E8D6',
+                            300: '#E8D5B7',
+                        },
+                        gold: {
+                            300: '#E6C786',
+                            400: '#D4AF37',
+                            500: '#B89128',
+                            600: '#96721A',
+                        },
+                        emerald: {
+                            800: '#133A2E',
+                            900: '#0C281F',
+                        },
+                        burgundy: {
+                            800: '#5C1924',
+                            900: '#420F18',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'royal': '0 20px 60px -15px rgba(184, 145, 40, 0.22)',
+                        'wax': '0 10px 25px rgba(66, 15, 24, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom luxury textures & animations */
+        body {
+            background-color: #FDFBF7;
+            color: #133A2E;
+            overflow-x: hidden;
+        }
+
+        /* Subtle paper grain pattern */
+        .paper-texture {
+            background-image: radial-gradient(rgba(184, 145, 40, 0.08) 1px, transparent 0),
+                              radial-gradient(rgba(19, 58, 46, 0.04) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Gold Foil Shimmer Text */
+        .gold-foil {
+            background: linear-gradient(135deg, #96721A 0%, #D4AF37 30%, #F5E1A4 50%, #D4AF37 70%, #96721A 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Wax Seal Pulse & Glow */
+        @keyframes sealPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 12px 30px rgba(66, 15, 24, 0.6), 0 0 0 0 rgba(212, 175, 55, 0.5);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 16px 36px rgba(66, 15, 24, 0.7), 0 0 0 14px rgba(212, 175, 55, 0);
+            }
+        }
+
+        .wax-seal-btn {
+            animation: sealPulse 2.8s infinite ease-in-out;
+        }
+
+        /* Envelope Opening 3D Transitions */
+        .envelope-overlay {
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s;
+        }
+        .envelope-flap-top {
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            backface-visibility: hidden;
+        }
+        .envelope-opened .envelope-flap-top {
+            transform: rotateX(180deg);
+        }
+        .envelope-card-preview {
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+        }
+        .envelope-opened .envelope-card-preview {
+            transform: translateY(-90px) scale(1.04);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ornate Corner Border Frame */
+        .royal-frame {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        .royal-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="paper-texture antialiased selection:bg-gold-300 selection:text-emerald-900">
+
+    <!-- Ambient Floating Petals & Gold Dust Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-emerald-900 text-ivory-50 border border-gold-400/60 px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping"></span>
+            <span id="toastMessage">Action completed</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. INTERACTIVE LUXURY ENVELOPE & WAX SEAL REVEAL OVERLAY              -->
+    <!-- ===================================================================== -->
+    <div id="envelopeOverlay" class="envelope-overlay fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-emerald-900 via-[#0e2d23] to-burgundy-900 p-4 overflow-hidden">
+        <!-- Decorative Background Mandala Glow -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none flex items-center justify-center">
+            <svg class="w-[750px] h-[750px] text-gold-400 animate-[spin_90s_linear_infinite]" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 3"/>
+                <circle cx="100" cy="100" r="76" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="100" cy="100" r="58" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 4"/>
+                <path d="M100 8 L108 32 L132 24 L124 48 L148 56 L128 72 L144 92 L120 96 L124 120 L100 108 L76 120 L80 96 L56 92 L72 72 L52 56 L76 48 L68 24 L92 32 Z" stroke="currentColor" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <!-- Envelope Container -->
+        <div id="envelopeWrapper" class="relative w-full max-w-lg aspect-[16/11] sm:aspect-[16/10] perspective-[1200px] flex flex-col items-center justify-center">
+            
+            <!-- Inner Card Peek -->
+            <div class="envelope-card-preview absolute inset-x-5 top-4 bottom-6 bg-ivory-50 rounded-xl shadow-2xl border border-gold-400/60 flex flex-col items-center justify-center p-6 text-center z-10">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-gold-600 font-semibold mb-1">You Are Cordially Invited</p>
+                <h2 id="envCoupleNames" class="font-script text-4xl sm:text-5xl text-emerald-900">Puneet &amp; Ruchika</h2>
+                <p id="envDateText" class="font-serif italic text-gold-600 text-base mt-1">December 12, 2027</p>
+            </div>
+
+            <!-- Envelope Body (Back + Pocket Flaps) -->
+            <div class="relative w-full h-full rounded-2xl bg-gradient-to-b from-ivory-100 to-ivory-200 shadow-[0_30px_80px_rgba(0,0,0,0.65)] border border-gold-400/50 overflow-hidden z-20">
+                <!-- Subtle Gold Diagonal Foil Lines -->
+                <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 260">
+                    <!-- Left Fold -->
+                    <polygon points="0,0 210,135 0,260" fill="#F5EBDC" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"/>
+                    <!-- Right Fold -->
+                    <polygon points="400,0 190,135 400,260" fill="#F2E5D0" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"/>
+                    <!-- Bottom Pocket Fold -->
+                    <polygon points="0,260 200,122 400,260" fill="#FAF3E6" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.2"/>
+                </svg>
+
+                <!-- Top Envelope Flap -->
+                <div class="envelope-flap-top absolute inset-x-0 top-0 h-[58%] z-30">
+                    <svg class="w-full h-full drop-shadow-md" preserveAspectRatio="none" viewBox="0 0 400 150">
+                        <polygon points="0,0 400,0 200,145" fill="#FDF8EF" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <!-- Interactive Wax Seal Centerpiece -->
+                <div class="absolute inset-0 z-40 flex flex-col items-center justify-center pt-4">
+                    <button id="openEnvelopeBtn" aria-label="Open Wedding Invitation" class="wax-seal-btn group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-burgundy-800 via-[#731d2b] to-burgundy-900 border-4 border-gold-400/70 flex flex-col items-center justify-center text-ivory-50 cursor-pointer focus:outline-none">
+                        <!-- Inner Wax Ring -->
+                        <span class="absolute inset-1.5 rounded-full border border-gold-300/50 pointer-events-none"></span>
+                        <!-- Monogram -->
+                        <span id="sealMonogram" class="font-display italic text-2xl sm:text-3xl text-gold-300 tracking-wider leading-none drop-shadow">P&amp;R</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-ivory-100/90 mt-1.5 font-medium group-hover:text-gold-300 transition-colors">Open Invitation</span>
+                    </button>
+                    <p class="mt-5 text-xs uppercase tracking-[0.28em] text-emerald-900/75 font-medium bg-ivory-50/80 backdrop-blur-sm px-4 py-1 rounded-full border border-gold-400/30">
+                        Tap the Wax Seal
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING CONTROLS: AMBIENT MUSIC & CUSTOMIZE INVITATION STUDIO        -->
+    <!-- ===================================================================== -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2.5">
+        <!-- Ambient Music Button -->
+        <button id="musicToggleBtn" title="Toggle Romantic Harp & Piano Melody" class="flex items-center gap-2 bg-ivory-50/90 backdrop-blur-md hover:bg-ivory-100 text-emerald-900 border border-gold-400/50 px-3.5 py-2 rounded-full shadow-lg transition-all text-xs font-medium cursor-pointer">
+            <span id="musicIcon" class="text-gold-600">
+                <!-- Muted / Sound Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                </svg>
+            </span>
+            <span id="musicLabel" class="hidden sm:inline">Play Music</span>
+        </button>
+
+        <!-- Customize & Export Card Button -->
+        <button id="openCustomizerBtn" class="flex items-center gap-2 bg-emerald-900/95 hover:bg-emerald-800 text-ivory-50 border border-gold-400/60 px-4 py-2 rounded-full shadow-lg transition-all text-xs font-medium cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            <span>Customize Card</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN INVITATION CONTENT                                               -->
+    <!-- ===================================================================== -->
+    <main id="mainInvitation" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-16 space-y-20 sm:space-y-28">
+
+        <!-- HERO SECTION -->
+        <section class="royal-frame bg-ivory-50/90 backdrop-blur-sm rounded-3xl p-8 sm:p-14 md:p-20 shadow-royal text-center relative overflow-hidden">
+            <!-- Top Floral Botanical SVG Ornament -->
+            <div class="flex justify-center mb-6">
+                <svg class="w-48 sm:w-64 h-12 text-gold-500" viewBox="0 0 260 48" fill="none">
+                    <path d="M130 6C136 18 148 24 162 24C148 24 136 30 130 42C124 30 112 24 98 24C112 24 124 18 130 6Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M10 24H92M168 24H250" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <circle cx="84" cy="24" r="3" fill="currentColor"/>
+                    <circle cx="176" cy="24" r="3" fill="currentColor"/>
+                    <path d="M60 24C68 15 76 15 84 24C76 33 68 33 60 24Z" stroke="currentColor" stroke-width="1"/>
+                    <path d="M200 24C192 15 184 15 176 24C184 33 192 33 200 24Z" stroke="currentColor" stroke-width="1"/>
+                </svg>
+            </div>
+
+            <p id="heroBlessingTop" class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold-600 font-semibold mb-4">
+                Together with their families
+            </p>
+
+            <!-- Couple Names -->
+            <div class="my-4 sm:my-6">
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-foil leading-tight py-2">
+                    <span id="displayGroomName">Puneet</span>
+                    <span class="block sm:inline text-4xl sm:text-6xl mx-2 text-burgundy-800 font-serif italic">&amp;</span>
+                    <span id="displayBrideName">Ruchika</span>
+                </h1>
+            </div>
+
+            <p id="heroSubtitle" class="font-serif italic text-xl sm:text-2xl text-emerald-900/85 max-w-xl mx-auto leading-relaxed mt-4">
+                Request the pleasure of your gracious presence as they unite in love, laughter, and lifelong companionship.
+            </p>
+
+            <!-- Divider -->
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-8"></div>
+
+            <!-- Date & Venue Highlight -->
+            <div class="space-y-2">
+                <p id="displayWeddingDate" class="font-display text-2xl sm:text-3xl font-semibold text-emerald-900 tracking-wide">
+                    Sunday, December 12, 2027
+                </p>
+                <p id="displayWeddingVenue" class="text-sm sm:text-base uppercase tracking-[0.22em] text-gold-600 font-medium">
+                    The Rambagh Heritage Palace &bull; Jaipur, India
+                </p>
+            </div>
+
+            <!-- LIVE COUNTDOWN TIMER -->
+            <div class="mt-10 sm:mt-12 pt-8 border-t border-gold-400/25">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-emerald-900/60 font-semibold mb-5">Counting Down to Forever</p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+                    <div class="bg-ivory-100/90 border border-gold-400/40 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <span id="cdDays" class="block font-display text-2xl sm:text-4xl font-bold text-burgundy-800">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-emerald-900/70 mt-1 block">Days</span>
+                    </div>
+                    <div class="bg-ivory-100/90 border border-gold-400/40 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <span id="cdHours" class="block font-display text-2xl sm:text-4xl font-bold text-burgundy-800">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-emerald-900/70 mt-1 block">Hours</span>
+                    </div>
+                    <div class="bg-ivory-100/90 border border-gold-400/40 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <span id="cdMinutes" class="block font-display text-2xl sm:text-4xl font-bold text-burgundy-800">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-emerald-900/70 mt-1 block">Minutes</span>
+                    </div>
+                    <div class="bg-ivory-100/90 border border-gold-400/40 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <span id="cdSeconds" class="block font-display text-2xl sm:text-4xl font-bold text-burgundy-800">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-emerald-900/70 mt-1 block">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR STORY & BLESSINGS SECTION -->
+        <section class="reveal-item royal-frame bg-ivory-50/90 backdrop-blur-sm rounded-3xl p-8 sm:p-14 shadow-royal">
+            <div class="max-w-3xl mx-auto text-center space-y-6">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold-600 font-semibold">Two Souls, One Journey</span>
+                <h2 class="font-display text-3xl sm:text-4xl text-emerald-900 font-semibold">Our Love Story</h2>
+                <div class="w-16 h-0.5 bg-gold-400 mx-auto"></div>
+                <p id="displayLoveStory" class="font-serif text-xl sm:text-2xl text-emerald-900/85 leading-relaxed">
+                    What began as a chance conversation over rain-drenched cups of masala chai in autumn blossomed into years of shared adventures, midnight laughter, and unwavering friendship. Under starlit skies, we promised to walk hand-in-hand through every season of life—and we cannot imagine beginning this sacred chapter without our dearest family and friends by our side.
+                </p>
+                <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+                    <div class="p-5 rounded-2xl bg-ivory-100/70 border border-gold-400/30">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">Groom's Parents</p>
+                        <p id="displayGroomParents" class="font-serif text-lg text-emerald-900 font-medium">Mr. Rajesh Sharma &amp; Mrs. Sunita Sharma</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-ivory-100/70 border border-gold-400/30">
+                        <p class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">Bride's Parents</p>
+                        <p id="displayBrideParents" class="font-serif text-lg text-emerald-900 font-medium">Dr. Vikramaditya Verma &amp; Mrs. Kavita Verma</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING ITINERARY / EVENTS TIMELINE -->
+        <section class="reveal-item space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold-600 font-semibold">Celebrations &amp; Festivities</span>
+                <h2 class="font-display text-3xl sm:text-5xl text-emerald-900 font-semibold">Wedding Itinerary</h2>
+                <p class="font-serif italic text-lg sm:text-xl text-emerald-900/75 max-w-xl mx-auto">
+                    Join us across days of vibrant traditions, soulful music, and royal festivities.
+                </p>
+            </div>
+
+            <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Populated dynamically via JS so customization updates seamlessly -->
+            </div>
+        </section>
+
+        <!-- INTERACTIVE RSVP & DIGITAL BLESSINGS WALL -->
+        <section class="reveal-item royal-frame bg-ivory-50/95 backdrop-blur-sm rounded-3xl p-8 sm:p-14 shadow-royal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- RSVP Form Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.3em] text-gold-600 font-semibold">Kindly Respond</span>
+                        <h2 class="font-display text-3xl sm:text-4xl text-emerald-900 font-semibold mt-1">RSVP &amp; Wishes</h2>
+                        <p class="font-serif text-lg text-emerald-900/75 mt-2">
+                            Please let us know if you will grace us with your presence and leave a blessing for the couple.
+                        </p>
+                    </div>
+
+                    <form id="rsvpForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-emerald-900/80 font-semibold mb-1.5">Your Full Name *</label>
+                            <input type="text" id="rsvpName" required placeholder="e.g. Rohan & Priya Kapoor" class="w-full px-4 py-3 rounded-xl bg-ivory-100/80 border border-gold-400/40 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/20 outline-none text-emerald-900 placeholder:text-emerald-900/40 transition">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-emerald-900/80 font-semibold mb-1.5">Will You Attend? *</label>
+                                <select id="rsvpStatus" class="w-full px-4 py-3 rounded-xl bg-ivory-100/80 border border-gold-400/40 focus:border-gold-500 outline-none text-emerald-900 transition">
+                                    <option value="Joyfully Accepts">Joyfully Accepts</option>
+                                    <option value="Regretfully Declines">Regretfully Declines</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-emerald-900/80 font-semibold mb-1.5">Number of Guests</label>
+                                <select id="rsvpGuests" class="w-full px-4 py-3 rounded-xl bg-ivory-100/80 border border-gold-400/40 focus:border-gold-500 outline-none text-emerald-900 transition">
+                                    <option value="1 Guest">1 Guest</option>
+                                    <option value="2 Guests" selected>2 Guests</option>
+                                    <option value="3 Guests">3 Guests</option>
+                                    <option value="4 Guests">4 Guests</option>
+                                    <option value="Family (5+)">Family (5+)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-emerald-900/80 font-semibold mb-1.5">Dietary / Meal Preference</label>
+                            <select id="rsvpMeal" class="w-full px-4 py-3 rounded-xl bg-ivory-100/80 border border-gold-400/40 focus:border-gold-500 outline-none text-emerald-900 transition">
+                                <option value="Royal Vegetarian Feast">Royal Vegetarian Feast</option>
+                                <option value="Classic Non-Vegetarian">Classic Non-Vegetarian</option>
+                                <option value="Jain Cuisine">Jain Cuisine</option>
+                                <option value="Vegan / Gluten-Free">Vegan / Gluten-Free</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-emerald-900/80 font-semibold mb-1.5">Blessings &amp; Personal Note *</label>
+                            <textarea id="rsvpMessage" rows="3" required placeholder="Write a warm wish for Puneet & Ruchika..." class="w-full px-4 py-3 rounded-xl bg-ivory-100/80 border border-gold-400/40 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/20 outline-none text-emerald-900 placeholder:text-emerald-900/40 transition"></textarea>
+                        </div>
+
+                        <button type="submit" id="rsvpSubmitBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-burgundy-900 hover:from-burgundy-800 hover:to-burgundy-800 text-ivory-50 font-medium tracking-wider uppercase text-xs shadow-lg hover:shadow-xl border border-gold-400/50 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span id="rsvpSubmitLabel">Send RSVP &amp; Blessing</span>
+                            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Digital Blessings Wall Column -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-gold-400/30 pb-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Words of Love</span>
+                                <span id="syncModeIndicator" class="text-[10px] px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-600 font-medium">Local Preview</span>
+                            </div>
+                            <h3 class="font-display text-2xl text-emerald-900 font-semibold">Digital Blessings Wall</h3>
+                        </div>
+                        <span id="wishesCountBadge" class="text-xs bg-ivory-200 text-emerald-900 px-3 py-1 rounded-full font-medium border border-gold-400/40">3 Wishes</span>
+                    </div>
+
+                    <div id="blessingsList" class="space-y-4 max-h-[430px] overflow-y-auto pr-1">
+                        <!-- Default Blessings populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pb-8 space-y-4">
+            <div class="font-script text-4xl text-gold-600" id="footerCoupleNames">Puneet &amp; Ruchika</div>
+            <p class="text-xs uppercase tracking-[0.3em] text-emerald-900/60">With Love &amp; Gratitude &bull; Forever Begins Here</p>
+            <div class="pt-2">
+                <button id="replayEnvelopeBtn" class="text-xs text-gold-600 hover:text-burgundy-800 underline underline-offset-4 transition cursor-pointer">
+                    Replay Envelope Opening Animation
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMIZE & EXPORT STUDIO DRAWER / MODAL                              -->
+    <!-- ===================================================================== -->
+    <div id="customizerModal" class="fixed inset-0 z-50 hidden bg-emerald-900/70 backdrop-blur-sm flex items-center justify-end">
+        <div class="bg-ivory-50 w-full max-w-xl h-full overflow-y-auto shadow-2xl border-l border-gold-400/50 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="space-y-6">
+                <!-- Header -->
+                <div class="flex items-center justify-between border-b border-gold-400/30 pb-4">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-gold-600 font-semibold">Invitation Studio</span>
+                        <h3 class="font-display text-2xl text-emerald-900 font-bold">Customize Your Card</h3>
+                    </div>
+                    <button id="closeCustomizerBtn" class="p-2 rounded-full hover:bg-ivory-200 text-emerald-900 transition cursor-pointer" aria-label="Close Customizer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="text-xs text-emerald-900/75 leading-relaxed bg-ivory-100 p-3.5 rounded-xl border border-gold-400/30">
+                    Edit any details below—the live invitation updates instantly. When you're ready, click <strong>Download Ready-to-Send HTML</strong> to get a single self-contained file you can host or share with guests!
+                </p>
+
+                <!-- Couple & Core Details -->
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-widest text-burgundy-800 font-bold">Couple &amp; Ceremony Details</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Partner 1 Name</label>
+                            <input type="text" id="editGroom" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Partner 2 Name</label>
+                            <input type="text" id="editBride" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Display Date Text</label>
+                            <input type="text" id="editDateText" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Countdown Target Date &amp; Time</label>
+                            <input type="datetime-local" id="editCountdownISO" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-emerald-900 mb-1">Main Venue &amp; City</label>
+                        <input type="text" id="editVenue" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-emerald-900 mb-1">Invitation Subtitle</label>
+                        <textarea id="editSubtitle" rows="2" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-emerald-900 mb-1">Our Love Story</label>
+                        <textarea id="editStory" rows="3" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Partner 1 Parents</label>
+                            <input type="text" id="editGroomParents" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-emerald-900 mb-1">Partner 2 Parents</label>
+                            <input type="text" id="editBrideParents" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Editor -->
+                <div class="space-y-4 pt-2 border-t border-gold-400/30">
+                    <h4 class="text-xs uppercase tracking-widest text-burgundy-800 font-bold">Wedding Events Schedule</h4>
+                    <div id="editEventsContainer" class="space-y-4">
+                        <!-- Event inputs rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Free GitHub Pages Live Backend Connector (Google Sheets / Apps Script) -->
+                <div class="space-y-3 pt-4 border-t border-gold-400/30">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs uppercase tracking-widest text-burgundy-800 font-bold">Free Live Backend (GitHub Pages)</h4>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 font-semibold">Optional &bull; ₹0 Cost</span>
+                    </div>
+                    <p class="text-xs text-emerald-900/75 leading-relaxed">
+                        GitHub Pages hosts static files. To save RSVPs and show live blessings across all guests' phones automatically, connect a free <strong>Google Apps Script</strong> Web App URL below (or leave blank for local browser mode).
+                    </p>
+                    <div>
+                        <label class="block text-xs font-medium text-emerald-900 mb-1">Google Apps Script Web App URL</label>
+                        <input type="url" id="editWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg bg-white border border-gold-400/50 text-xs font-mono">
+                    </div>
+                    <button type="button" id="openBackendGuideBtn" class="w-full py-2 px-3 rounded-lg bg-ivory-200/90 hover:bg-ivory-200 text-emerald-900 border border-gold-400/40 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        <span>2-Minute Setup Guide &amp; Copy Free Backend Code</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-6 mt-6 border-t border-gold-400/30 space-y-3">
+                <button id="applyChangesBtn" class="w-full py-3 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-ivory-50 font-medium text-xs uppercase tracking-wider transition cursor-pointer">
+                    Apply &amp; Preview Changes
+                </button>
+                <button id="downloadHtmlBtn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 hover:opacity-95 text-white font-semibold text-xs uppercase tracking-wider shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Download Ready-to-Send HTML</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- GOOGLE APPS SCRIPT FREE BACKEND GUIDE MODAL                           -->
+    <!-- ===================================================================== -->
+    <div id="backendGuideModal" class="fixed inset-0 z-[60] hidden bg-emerald-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-ivory-50 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-gold-400/60 p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-gold-400/30 pb-3">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-semibold">Zero-Cost Live Database</span>
+                    <h3 class="font-display text-2xl text-emerald-900 font-bold">Connect Google Sheets to GitHub Pages</h3>
+                </div>
+                <button id="closeBackendGuideBtn" class="p-2 rounded-full hover:bg-ivory-200 text-emerald-900 transition cursor-pointer" aria-label="Close Backend Guide">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-emerald-900/85 leading-relaxed bg-ivory-100/90 p-4 rounded-2xl border border-gold-400/30">
+                <li>Open <strong>sheets.new</strong> in your browser to create a blank Google Sheet.</li>
+                <li>Click <strong>Extensions &rarr; Apps Script</strong> in the top menu.</li>
+                <li>Delete any existing code, paste the script below, and click <strong>Save</strong>.</li>
+                <li>Click <strong>Deploy &rarr; New deployment &rarr; Web app</strong>. Set <em>Execute as: Me</em> and <em>Who has access: Anyone</em>.</li>
+                <li>Copy the <strong>Web App URL</strong>, paste it in the Customize Card panel, and download your updated <code>index.html</code> for GitHub Pages!</li>
+            </ol>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-burgundy-800">Google Apps Script Code (Code.gs)</span>
+                    <button type="button" id="copyAppsScriptBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-ivory-50 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Copy Script Code</span>
+                    </button>
+                </div>
+                <textarea id="appsScriptCodeBox" readonly rows="11" class="w-full p-3.5 rounded-xl bg-emerald-900 text-ivory-100 font-mono text-xs leading-relaxed border border-gold-400/40 focus:outline-none">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var blessings = [];
+  for (var i = rows.length - 1; i >= 1; i--) {
+    blessings.push({
+      timestamp: rows[i][0],
+      name: rows[i][1],
+      status: rows[i][2],
+      message: rows[i][3]
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", blessings: blessings }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp", "Guest Name", "Attendance Status", "Blessing & Meal"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date().toISOString(), data.name, data.status, data.message]);
+  return ContentService.createTextOutput(JSON.stringify({ status: "saved" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE SCRIPT: STATE, ANIMATIONS, AUDIO, CALENDAR & EXPORT       -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DEFAULT INVITATION CONFIGURATION (Embedded so exported HTML preserves customizations!)
+        window.WEDDING_CONFIG = {
+            groomName: "Puneet",
+            brideName: "Ruchika",
+            dateText: "Sunday, December 12, 2027",
+            countdownISO: "2027-12-12T18:00",
+            venue: "The Rambagh Heritage Palace • Jaipur, India",
+            subtitle: "Request the pleasure of your gracious presence as they unite in love, laughter, and lifelong companionship.",
+            story: "What began as a chance conversation over rain-drenched cups of masala chai in autumn blossomed into years of shared adventures, midnight laughter, and unwavering friendship. Under starlit skies, we promised to walk hand-in-hand through every season of life—and we cannot imagine beginning this sacred chapter without our dearest family and friends by our side.",
+            groomParents: "Mr. Rajesh Sharma & Mrs. Sunita Sharma",
+            brideParents: "Dr. Vikramaditya Verma & Mrs. Kavita Verma",
+            webhookUrl: "",
+            events: [
+                {
+                    title: "Mehendi & Sangeet",
+                    date: "Friday, December 10, 2027",
+                    time: "5:00 PM Onwards",
+                    venue: "The Courtyard Gardens, Rambagh Palace",
+                    dressCode: "Vibrant Festive & Emerald Greens",
+                    startISO: "20271210T170000",
+                    endISO: "20271210T230000"
+                },
+                {
+                    title: "Sunlit Haldi Ceremony",
+                    date: "Saturday, December 11, 2027",
+                    time: "10:30 AM – 1:30 PM",
+                    venue: "Lotus Pavilion Poolside, Jaipur",
+                    dressCode: "Marigold Yellow & Ivory",
+                    startISO: "20271211T103000",
+                    endISO: "20271211T133000"
+                },
+                {
+                    title: "Royal Wedding Ceremony",
+                    date: "Sunday, December 12, 2027",
+                    time: "6:00 PM Muhurat",
+                    venue: "The Grand Darbar Mandap, Jaipur",
+                    dressCode: "Royal Traditional & Pastels",
+                    startISO: "20271212T180000",
+                    endISO: "20271212T220000"
+                },
+                {
+                    title: "Starlit Grand Reception",
+                    date: "Monday, December 13, 2027",
+                    time: "7:30 PM Onwards",
+                    venue: "The Crystal Ballroom, Jaipur",
+                    dressCode: "Black Tie & Evening Couture",
+                    startISO: "20271213T193000",
+                    endISO: "20271213T235900"
+                }
+            ],
+            blessings: [
+                {
+                    name: "Ananya & Kabir Malhotra",
+                    status: "Joyfully Accepts",
+                    message: "Wishing you both a lifetime filled with endless laughter, warm mornings, and boundless love. Counting down the days to celebrate in Jaipur!"
+                },
+                {
+                    name: "Dr. Meenakshi & Suresh Rao",
+                    status: "Joyfully Accepts",
+                    message: "May your union be blessed with harmony, grace, and prosperity. So overjoyed to witness this beautiful beginning."
+                },
+                {
+                    name: "Devika Sethi",
+                    status: "Joyfully Accepts",
+                    message: "From college chai breaks to the royal mandap—so happy for my two favorite humans! Can't wait to dance at the Sangeet!"
+                }
+            ]
+        };
+
+        // Toast Notification Helper (Zero alert() usage)
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const label = document.getElementById('toastMessage');
+            label.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-4');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 3400);
+        }
+
+        // 2. RENDER INVITATION DATA TO DOM
+        function renderInvitation() {
+            const cfg = window.WEDDING_CONFIG;
+            document.title = `${cfg.groomName} & ${cfg.brideName} — Wedding Invitation`;
+
+            // Envelope & Hero
+            document.getElementById('envCoupleNames').textContent = `${cfg.groomName} & ${cfg.brideName}`;
+            document.getElementById('envDateText').textContent = cfg.dateText;
+            const gInit = (cfg.groomName.trim()[0] || 'P').toUpperCase();
+            const bInit = (cfg.brideName.trim()[0] || 'R').toUpperCase();
+            document.getElementById('sealMonogram').textContent = `${gInit}&${bInit}`;
+
+            document.getElementById('displayGroomName').textContent = cfg.groomName;
+            document.getElementById('displayBrideName').textContent = cfg.brideName;
+            document.getElementById('footerCoupleNames').textContent = `${cfg.groomName} & ${cfg.brideName}`;
+            document.getElementById('heroSubtitle').textContent = cfg.subtitle;
+            document.getElementById('displayWeddingDate').textContent = cfg.dateText;
+            document.getElementById('displayWeddingVenue').textContent = cfg.venue;
+            document.getElementById('displayLoveStory').textContent = cfg.story;
+            document.getElementById('displayGroomParents').textContent = cfg.groomParents;
+            document.getElementById('displayBrideParents').textContent = cfg.brideParents;
+
+            // Events Cards
+            const eventsContainer = document.getElementById('eventsContainer');
+            eventsContainer.innerHTML = cfg.events.map((ev, idx) => `
+                <div class="royal-frame bg-ivory-50/95 rounded-3xl p-7 sm:p-8 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] uppercase tracking-[0.25em] text-gold-600 font-semibold">Event 0${idx + 1}</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 font-medium">${escapeHtml(ev.dressCode)}</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl text-emerald-900 font-semibold mb-3">${escapeHtml(ev.title)}</h3>
+                        <div class="space-y-2 text-sm text-emerald-900/80 font-sans">
+                            <p class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <span>${escapeHtml(ev.date)}</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>${escapeHtml(ev.time)}</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span>${escapeHtml(ev.venue)}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-gold-400/25 flex flex-wrap gap-3">
+                        <button onclick="downloadICS(${idx})" class="flex-1 min-w-[135px] py-2.5 px-4 rounded-xl bg-ivory-200/80 hover:bg-ivory-200 text-emerald-900 border border-gold-400/40 text-xs font-semibold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Add to Calendar</span>
+                        </button>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] py-2.5 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-ivory-50 text-xs font-semibold uppercase tracking-wider transition flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            <span>View Map</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            renderBlessings();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderBlessings() {
+            const list = document.getElementById('blessingsList');
+            const badge = document.getElementById('wishesCountBadge');
+            const syncIndicator = document.getElementById('syncModeIndicator');
+            const wishes = window.WEDDING_CONFIG.blessings;
+            badge.textContent = `${wishes.length} ${wishes.length === 1 ? 'Wish' : 'Wishes'}`;
+
+            if (syncIndicator) {
+                if (window.WEDDING_CONFIG.webhookUrl && window.WEDDING_CONFIG.webhookUrl.trim()) {
+                    syncIndicator.textContent = 'Live Cloud Sync';
+                    syncIndicator.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/15 text-emerald-900 font-semibold';
+                } else {
+                    syncIndicator.textContent = 'Local Preview';
+                    syncIndicator.className = 'text-[10px] px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-600 font-medium';
+                }
+            }
+
+            list.innerHTML = wishes.map(item => `
+                <div class="p-5 rounded-2xl bg-ivory-100/80 border border-gold-400/30 space-y-2 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-semibold text-emerald-900 text-base">${escapeHtml(item.name)}</span>
+                        <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full ${item.status.includes('Accepts') ? 'bg-emerald-900/10 text-emerald-900' : 'bg-burgundy-800/10 text-burgundy-800'} font-semibold">
+                            ${escapeHtml(item.status)}
+                        </span>
+                    </div>
+                    <p class="font-serif italic text-emerald-900/85 text-lg leading-snug">"${escapeHtml(item.message)}"</p>
+                </div>
+            `).join('');
+        }
+
+        // Load blessings from Google Sheets Webhook (if configured) or localStorage fallback
+        async function loadBlessingsFromSource() {
+            const cfg = window.WEDDING_CONFIG;
+            const storageKey = `wedding_blessings_${cfg.groomName}_${cfg.brideName}`.toLowerCase();
+
+            // 1. Load any locally saved blessings first for instant display
+            try {
+                const cached = localStorage.getItem(storageKey);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        cfg.blessings = parsed;
+                        renderBlessings();
+                    }
+                }
+            } catch (err) {
+                console.warn('LocalStorage read skipped:', err);
+            }
+
+            // 2. If live Google Apps Script Webhook URL is set, fetch live blessings
+            if (cfg.webhookUrl && cfg.webhookUrl.trim()) {
+                try {
+                    const res = await fetch(cfg.webhookUrl.trim());
+                    const data = await res.json();
+                    if (data && Array.isArray(data.blessings) && data.blessings.length > 0) {
+                        cfg.blessings = data.blessings;
+                        renderBlessings();
+                    }
+                } catch (err) {
+                    console.warn('Live blessings fetch fallback to local:', err);
+                }
+            }
+        }
+
+        // 3. ENVELOPE WAX SEAL REVEAL & REPLAY LOGIC
+        const envelopeOverlay = document.getElementById('envelopeOverlay');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+
+        document.getElementById('openEnvelopeBtn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            envelopeWrapper.classList.add('envelope-opened');
+            setTimeout(() => {
+                envelopeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            }, 950);
+            setTimeout(() => {
+                envelopeOverlay.classList.add('hidden');
+            }, 2050);
+        });
+
+        document.getElementById('replayEnvelopeBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            envelopeOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                envelopeOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                envelopeWrapper.classList.remove('envelope-opened');
+            });
+        });
+
+        // 4. LIVE COUNTDOWN TIMER
+        function updateCountdown() {
+            const target = new Date(window.WEDDING_CONFIG.countdownISO).getTime();
+            const now = Date.now();
+            const diff = Math.max(0, target - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        // 5. AMBIENT FLOATING PETALS, GOLD DUST & CELEBRATION BURST CANVAS
+        const canvas = document.getElementById('ambientCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+
+        function resizeAmbientCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeAmbientCanvas);
+
+        function initAmbientParticles() {
+            resizeAmbientCanvas();
+            particles = [];
+            const count = Math.min(48, Math.floor(window.innerWidth / 28));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 5 + 3,
+                    speedY: Math.random() * 0.65 + 0.25,
+                    speedX: (Math.random() - 0.5) * 0.3,
+                    opacity: Math.random() * 0.45 + 0.2,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.02,
+                    type: Math.random() > 0.45 ? 'gold' : 'petal'
+                });
+            }
+        }
+
+        function triggerCelebrationBurst(originX = canvas.width / 2, originY = canvas.height / 2) {
+            const colors = ['#D4AF37', '#F5E1A4', '#731d2b', '#E6C786', '#FFFFFF'];
+            for (let i = 0; i < 85; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 7 + 2.5;
+                burstParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * velocity,
+                    vy: Math.sin(angle) * velocity - 2,
+                    size: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.15
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gentle falling gold dust & rose petals
+            for (let p of particles) {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.012) * 0.35;
+                p.rotation += p.rotSpeed;
+
+                if (p.y > canvas.height + 15) {
+                    p.y = -15;
+                    p.x = Math.random() * canvas.width;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = p.opacity;
+
+                if (p.type === 'gold') {
+                    ctx.fillStyle = '#D4AF37';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#E8B4B8';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // Celebration burst particles
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const b = burstParticles[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.14; // gravity
+                b.alpha -= 0.014;
+                b.rotation += b.rotSpeed;
+
+                if (b.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                ctx.rotate(b.rotation);
+                ctx.globalAlpha = b.alpha;
+                ctx.fillStyle = b.color;
+                ctx.fillRect(-b.size / 2, -b.size / 2, b.size, b.size * 0.6);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // 6. SYNTHESIZED ROMANTIC WEDDING HARP / PIANO MELODY (WEB AUDIO API)
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+
+        function playRomanticNote(freq, duration = 2.4) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const oscHarmonic = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            oscHarmonic.type = 'triangle';
+            oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmonicGain = audioCtx.createGain();
+            harmonicGain.gain.setValueAtTime(0.06, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            oscHarmonic.connect(harmonicGain);
+            harmonicGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            oscHarmonic.start(now);
+            osc.stop(now + duration + 0.05);
+            oscHarmonic.stop(now + duration + 0.05);
+        }
+
+        function startAmbientMusic() {
+            if (isMusicPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isMusicPlaying = true;
+            document.getElementById('musicLabel').textContent = 'Pause Music';
+            document.getElementById('musicToggleBtn').classList.add('ring-2', 'ring-gold-400');
+
+            // Romantic F Major / D Minor arpeggio sequence (Pachelbel / Harp inspired)
+            const notes = [
+                349.23, 440.00, 523.25, 659.25, // Fmaj7
+                293.66, 349.23, 440.00, 587.33, // Dm
+                233.08, 349.23, 440.00, 523.25, // Bbmaj7
+                261.63, 392.00, 493.88, 587.33  // Csus
+            ];
+            let step = 0;
+            playRomanticNote(notes[0], 2.8);
+            step++;
+
+            melodyTimer = setInterval(() => {
+                if (!isMusicPlaying) return;
+                playRomanticNote(notes[step % notes.length], 2.6);
+                step++;
+            }, 680);
+        }
+
+        function stopAmbientMusic() {
+            isMusicPlaying = false;
+            clearInterval(melodyTimer);
+            document.getElementById('musicLabel').textContent = 'Play Music';
+            document.getElementById('musicToggleBtn').classList.remove('ring-2', 'ring-gold-400');
+        }
+
+        document.getElementById('musicToggleBtn').addEventListener('click', () => {
+            if (isMusicPlaying) {
+                stopAmbientMusic();
+            } else {
+                startAmbientMusic();
+                showToast('Playing romantic wedding melody');
+            }
+        });
+
+        // 7. ONE-CLICK .ICS CALENDAR DOWNLOAD FOR EACH EVENT
+        window.downloadICS = function(eventIndex) {
+            const ev = window.WEDDING_CONFIG.events[eventIndex];
+            if (!ev) return;
+            const cfg = window.WEDDING_CONFIG;
+            const summary = `${cfg.groomName} & ${cfg.brideName} — ${ev.title}`;
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Royal Wedding Invitation//EN',
+                'BEGIN:VEVENT',
+                `DTSTART:${ev.startISO || '20271212T180000'}`,
+                `DTEND:${ev.endISO || '20271212T220000'}`,
+                `SUMMARY:${summary}`,
+                `LOCATION:${ev.venue}`,
+                `DESCRIPTION:Dress Code: ${ev.dressCode}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${ev.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`Added "${ev.title}" to your calendar`);
+        };
+
+        // 8. RSVP FORM SUBMISSION (Supports Live Google Sheets Webhook + LocalStorage Fallback)
+        document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvpName').value.trim();
+            const status = document.getElementById('rsvpStatus').value;
+            const guests = document.getElementById('rsvpGuests').value;
+            const meal = document.getElementById('rsvpMeal').value;
+            const message = document.getElementById('rsvpMessage').value.trim();
+
+            if (!name || !message) return;
+
+            const submitBtn = document.getElementById('rsvpSubmitBtn');
+            const submitLabel = document.getElementById('rsvpSubmitLabel');
+            const originalLabel = submitLabel.textContent;
+            submitBtn.disabled = true;
+            submitLabel.textContent = 'Sending Blessing...';
+
+            const newEntry = {
+                name: `${name} (${guests})`,
+                status,
+                message: `${message} — [${meal}]`
+            };
+
+            const cfg = window.WEDDING_CONFIG;
+            cfg.blessings.unshift(newEntry);
+            renderBlessings();
+
+            // Persist in localStorage as immediate backup
+            try {
+                const storageKey = `wedding_blessings_${cfg.groomName}_${cfg.brideName}`.toLowerCase();
+                localStorage.setItem(storageKey, JSON.stringify(cfg.blessings));
+            } catch (err) {
+                console.warn('LocalStorage write skipped:', err);
+            }
+
+            // If Google Apps Script Webhook URL is configured, send to Google Sheets live backend
+            if (cfg.webhookUrl && cfg.webhookUrl.trim()) {
+                try {
+                    await fetch(cfg.webhookUrl.trim(), {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(newEntry)
+                    });
+                } catch (err) {
+                    console.warn('Webhook post error:', err);
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitLabel.textContent = originalLabel;
+            e.target.reset();
+            triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.6);
+            showToast(`Thank you, ${name}! Your RSVP & blessing have been recorded.`);
+        });
+
+        // 9. CUSTOMIZER STUDIO & SELF-CONTAINED HTML EXPORT
+        const customizerModal = document.getElementById('customizerModal');
+
+        function populateCustomizerFields() {
+            const cfg = window.WEDDING_CONFIG;
+            document.getElementById('editGroom').value = cfg.groomName;
+            document.getElementById('editBride').value = cfg.brideName;
+            document.getElementById('editDateText').value = cfg.dateText;
+            document.getElementById('editCountdownISO').value = cfg.countdownISO;
+            document.getElementById('editVenue').value = cfg.venue;
+            document.getElementById('editSubtitle').value = cfg.subtitle;
+            document.getElementById('editStory').value = cfg.story;
+            document.getElementById('editGroomParents').value = cfg.groomParents;
+            document.getElementById('editBrideParents').value = cfg.brideParents;
+            document.getElementById('editWebhookUrl').value = cfg.webhookUrl || '';
+
+            const editEventsContainer = document.getElementById('editEventsContainer');
+            editEventsContainer.innerHTML = cfg.events.map((ev, idx) => `
+                <div class="p-3.5 rounded-xl bg-white border border-gold-400/40 space-y-2">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Event 0${idx + 1}</p>
+                    <input type="text" data-ev-idx="${idx}" data-ev-field="title" value="${escapeHtml(ev.title)}" placeholder="Event Title" class="w-full px-2.5 py-1.5 rounded border border-gold-400/40 text-xs font-semibold">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" data-ev-idx="${idx}" data-ev-field="date" value="${escapeHtml(ev.date)}" placeholder="Date" class="w-full px-2.5 py-1.5 rounded border border-gold-400/40 text-xs">
+                        <input type="text" data-ev-idx="${idx}" data-ev-field="time" value="${escapeHtml(ev.time)}" placeholder="Time" class="w-full px-2.5 py-1.5 rounded border border-gold-400/40 text-xs">
+                    </div>
+                    <input type="text" data-ev-idx="${idx}" data-ev-field="venue" value="${escapeHtml(ev.venue)}" placeholder="Venue" class="w-full px-2.5 py-1.5 rounded border border-gold-400/40 text-xs">
+                    <input type="text" data-ev-idx="${idx}" data-ev-field="dressCode" value="${escapeHtml(ev.dressCode)}" placeholder="Dress Code" class="w-full px-2.5 py-1.5 rounded border border-gold-400/40 text-xs">
+                </div>
+            `).join('');
+        }
+
+        function saveCustomizerChanges() {
+            const cfg = window.WEDDING_CONFIG;
+            cfg.groomName = document.getElementById('editGroom').value.trim() || cfg.groomName;
+            cfg.brideName = document.getElementById('editBride').value.trim() || cfg.brideName;
+            cfg.dateText = document.getElementById('editDateText').value.trim() || cfg.dateText;
+            cfg.countdownISO = document.getElementById('editCountdownISO').value || cfg.countdownISO;
+            cfg.venue = document.getElementById('editVenue').value.trim() || cfg.venue;
+            cfg.subtitle = document.getElementById('editSubtitle').value.trim() || cfg.subtitle;
+            cfg.story = document.getElementById('editStory').value.trim() || cfg.story;
+            cfg.groomParents = document.getElementById('editGroomParents').value.trim() || cfg.groomParents;
+            cfg.brideParents = document.getElementById('editBrideParents').value.trim() || cfg.brideParents;
+            cfg.webhookUrl = document.getElementById('editWebhookUrl').value.trim();
+
+            document.querySelectorAll('[data-ev-idx]').forEach(input => {
+                const idx = Number(input.getAttribute('data-ev-idx'));
+                const field = input.getAttribute('data-ev-field');
+                if (cfg.events[idx]) {
+                    cfg.events[idx][field] = input.value.trim();
+                }
+            });
+
+            renderInvitation();
+            updateCountdown();
+            loadBlessingsFromSource();
+        }
+
+        // Backend Guide Modal Controls & 1-Click Copy
+        const backendGuideModal = document.getElementById('backendGuideModal');
+        document.getElementById('openBackendGuideBtn').addEventListener('click', () => {
+            backendGuideModal.classList.remove('hidden');
+        });
+        document.getElementById('closeBackendGuideBtn').addEventListener('click', () => {
+            backendGuideModal.classList.add('hidden');
+        });
+        document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
+            const codeBox = document.getElementById('appsScriptCodeBox');
+            codeBox.select();
+            codeBox.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('Google Apps Script code copied to clipboard!');
+        });
+
+        document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+            populateCustomizerFields();
+            customizerModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+            customizerModal.classList.add('hidden');
+        });
+
+        document.getElementById('applyChangesBtn').addEventListener('click', () => {
+            saveCustomizerChanges();
+            customizerModal.classList.add('hidden');
+            showToast('Invitation updated with your custom details!');
+        });
+
+        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+            saveCustomizerChanges();
+            // Serialize current page HTML with updated WEDDING_CONFIG embedded
+            const docClone = document.documentElement.cloneNode(true);
+            // Reset envelope overlay state in exported copy so guests see the closed envelope first
+            const clonedOverlay = docClone.querySelector('#envelopeOverlay');
+            const clonedWrapper = docClone.querySelector('#envelopeWrapper');
+            const clonedModal = docClone.querySelector('#customizerModal');
+            if (clonedOverlay) clonedOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            if (clonedWrapper) clonedWrapper.classList.remove('envelope-opened');
+            if (clonedModal) clonedModal.classList.add('hidden');
+
+            // Inject serialized config directly into inline script
+            const scripts = docClone.querySelectorAll('script');
+            scripts.forEach(s => {
+                if (s.textContent.includes('window.WEDDING_CONFIG =')) {
+                    s.textContent = s.textContent.replace(
+                        /window\.WEDDING_CONFIG\s*=\s*\{[\s\S]*?\n\s*\};/,
+                        `window.WEDDING_CONFIG = ${JSON.stringify(window.WEDDING_CONFIG, null, 4)};`
+                    );
+                }
+            });
+
+            const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const slug = `${window.WEDDING_CONFIG.groomName}-${window.WEDDING_CONFIG.brideName}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            a.href = url;
+            a.download = `${slug}-wedding-invitation.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded your personalized wedding invitation HTML!');
+        });
+
+        // 10. SCROLL REVEAL OBSERVER & WINDOW ONLOAD INIT
+        window.onload = function() {
+            renderInvitation();
+            updateCountdown();
+            loadBlessingsFromSource();
+            initAmbientParticles();
+            animateParticles();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>
