@@ -873,6 +873,8 @@ function doPost(e) {
         document.getElementById('openEnvelopeBtn').addEventListener('click', (e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            // Automatically start romantic music on envelope open (user gesture unlocks Web Audio)
+            startAmbientMusic();
             envelopeWrapper.classList.add('envelope-opened');
             setTimeout(() => {
                 envelopeOverlay.classList.add('opacity-0', 'pointer-events-none');
@@ -883,6 +885,8 @@ function doPost(e) {
         });
 
         document.getElementById('replayEnvelopeBtn').addEventListener('click', () => {
+            // Stop music when returning to the closed envelope state
+            stopAmbientMusic();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             envelopeOverlay.classList.remove('hidden');
             requestAnimationFrame(() => {
@@ -1280,13 +1284,17 @@ function doPost(e) {
             saveCustomizerChanges();
             // Serialize current page HTML with updated WEDDING_CONFIG embedded
             const docClone = document.documentElement.cloneNode(true);
-            // Reset envelope overlay state in exported copy so guests see the closed envelope first
+            // Reset envelope overlay & music button state in exported copy so guests start with closed envelope & music off
             const clonedOverlay = docClone.querySelector('#envelopeOverlay');
             const clonedWrapper = docClone.querySelector('#envelopeWrapper');
             const clonedModal = docClone.querySelector('#customizerModal');
+            const clonedMusicLabel = docClone.querySelector('#musicLabel');
+            const clonedMusicBtn = docClone.querySelector('#musicToggleBtn');
             if (clonedOverlay) clonedOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
             if (clonedWrapper) clonedWrapper.classList.remove('envelope-opened');
             if (clonedModal) clonedModal.classList.add('hidden');
+            if (clonedMusicLabel) clonedMusicLabel.textContent = 'Play Music';
+            if (clonedMusicBtn) clonedMusicBtn.classList.remove('ring-2', 'ring-gold-400');
 
             // Inject serialized config directly into inline script
             const scripts = docClone.querySelectorAll('script');
